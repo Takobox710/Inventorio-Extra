@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "inventorio_sophisticated_fix",
+    "icon": "assets/inventorio_sophisticated_fix/icon.png",
+  "version": "${version}",
+  "name": "Inventorio Extra",
+  "license": "MIT",
+  "authors": ["Fix"],
+  "description": "Fixes Inventorio compatibility, adds tool/block whitelists, keybindings, and HUD notifications.",
+  "entrypoints": {
+    "main": ["com.fix.inventoriosophisticatedfix.FabricMod"],
+    "client": ["com.fix.inventoriosophisticatedfix.FabricClientMod"],
+    "modmenu": ["com.fix.inventoriosophisticatedfix.ModMenuApiImpl"]
+  },
+  "mixins": ["inventorio_sophisticated_fix.mixins.json"],
+  "depends": {
+    "minecraft": ">=1.21",
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
