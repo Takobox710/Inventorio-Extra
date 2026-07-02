@@ -1,0 +1,76 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+group = 'com.fix'
+version = project.mod_version
+base.archivesName = "${archives_name}"
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neoForgeVersion
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+    }
+
+    mods {
+        "${project.mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    // Inventorio — compile-only JAR in libs/
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+}
+
+tasks.withType(ProcessResources).configureEach {
+    var replaceProperties = [
+        minecraft_version      : "1.21.1",
+        minecraft_version_range: project.minecraftVersionRange,
+        neo_version            : project.neoForgeVersion,
+        neo_version_range      : project.neoForgeVersionRange,
+        loader_version_range   : project.loaderVersionRange,
+        mod_id                 : project.mod_id,
+        mod_name               : project.mod_name,
+        mod_license            : project.mod_license,
+        mod_version            : project.mod_version,
+        mod_authors            : project.mod_authors,
+        mod_description        : project.mod_description,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand replaceProperties + [project: project]
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Jar manifest — register mixin config
+jar {
+    manifest {
+        attributes([
+            'Specification-Title' : project.mod_id,
+            'Specification-Vendor' : project.mod_authors,
+            'Specification-Version' : '1',
+            'Implementation-Title' : project.name,
+            'Implementation-Version' : project.mod_version,
+            'MixinConfigs' : "${project.mod_id}.mixins.json"
+        ])
+    }
+}
