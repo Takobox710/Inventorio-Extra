@@ -1,0 +1,53 @@
+plugins {
+    id 'fabric-loom' version '1.7-SNAPSHOT'
+    id 'java'
+}
+
+version = project.mod_version
+group = 'com.fix'
+
+base {
+    archivesName = project.archives_name
+}
+
+repositories {
+    mavenCentral()
+    maven { url 'https://maven.terraformersmc.com/releases' }
+}
+
+dependencies {
+    // Minecraft + Fabric
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    // Inventorio — modCompileOnly lets Loom remap intermediary→Mojang for compilation
+    modCompileOnly fileTree(dir: 'libs', include: ['*.jar'])
+
+    // ModMenu — optional compile-only for config screen integration
+    modCompileOnly "com.terraformersmc:modmenu:7.2.2"
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    inputs.property 'version', project.mod_version
+
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.mod_version
+    }
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_${project.archivesName}" }
+    }
+}
