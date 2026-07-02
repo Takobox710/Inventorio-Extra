@@ -1,0 +1,10 @@
+.gradle/
+**/.gradle/
+build/
+**/build/
+out/
+**/out/
+.idea/
+*.iml
+Thumbs.db
+.DS_Store

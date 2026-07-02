@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="inventorio_sophisticated_fix"
+version="1.4.0"
+iconPath="assets/inventorio_sophisticated_fix/icon.png"
+displayName="Inventorio Extra"
+description='''修复与精妙背包模组一起使用时，自动喂食插件喂食时会将手中物品挤没的bug。
+增加白名单机制，支持模组配置界面。
+增加工具替换总开关、空手替换、手持工具替换等配置选项。
+增加副手栏开关、界面按钮位置自定义功能。
+
+v1.0.0: 修复自动喂食时物品消失的 Bug
+v1.1.0: 增加白名单机制，支持模组配置界面
+v1.2.0: 增加工具替换控制选项、副手栏开关、界面按钮位置自定义
+v1.3.0: 增加方块挖掘白名单、快捷键绑定、HUD通知、白名单重命名及提示
+v1.4.0: 增加Inventorio界面物品栏排序功能'''
+
+[[dependencies.inventorio_sophisticated_fix]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.inventorio_sophisticated_fix]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
